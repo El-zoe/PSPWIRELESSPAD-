@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "description": "Stage 5/6 analog stick processing configuration for Virtual Gamepad Mode.",
+  "deadzone": 0.08,
+  "sensitivity": 1.0,
+  "responseCurve": "linear",
+  "smoothing": 0.0,
+  "invertX": false,
+  "invertY": false,
+  "updateRateHz": 120,
+  "calibration": {
+    "offsetX": 0,
+    "offsetY": 0,
+    "maxRadius": 1.0
+  }
+}

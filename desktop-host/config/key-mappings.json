@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "description": "PSP Wireless Pad key mappings for Stage 3 Windows SendInput bridge. Edit key names and click 'Reload Config' in the desktop dashboard.",
+  "analogDigitalFallback": {
+    "enabled": true,
+    "threshold": 0.45,
+    "hysteresis": 0.08
+  },
+  "mappings": {
+    "UP": "ArrowUp",
+    "DOWN": "ArrowDown",
+    "LEFT": "ArrowLeft",
+    "RIGHT": "ArrowRight",
+    "TRIANGLE": "KeyI",
+    "CIRCLE": "KeyL",
+    "CROSS": "KeyK",
+    "SQUARE": "KeyJ",
+    "L": "KeyQ",
+    "R": "KeyE",
+    "START": "Enter",
+    "SELECT": "Space",
+    "ANALOG_UP": "KeyW",
+    "ANALOG_DOWN": "KeyS",
+    "ANALOG_LEFT": "KeyA",
+    "ANALOG_RIGHT": "KeyD"
+  },
+  "testMappings": {
+    "UP": "KeyU",
+    "DOWN": "KeyN",
+    "LEFT": "KeyH",
+    "RIGHT": "KeyJ",
+    "TRIANGLE": "KeyT",
+    "CIRCLE": "KeyO",
+    "CROSS": "KeyX",
+    "SQUARE": "KeyZ",
+    "L": "KeyQ",
+    "R": "KeyE",
+    "START": "KeyP",
+    "SELECT": "KeyB",
+    "ANALOG_UP": "KeyW",
+    "ANALOG_DOWN": "KeyS",
+    "ANALOG_LEFT": "KeyA",
+    "ANALOG_RIGHT": "KeyD"
+  }
+}

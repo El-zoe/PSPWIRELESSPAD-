@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0c0e12"/>
+  <rect x="44" y="148" width="424" height="216" rx="108" fill="#171b23" stroke="#2d3442" stroke-width="10"/>
+  <rect x="164" y="192" width="184" height="128" rx="14" fill="#0f1218" stroke="#262c38" stroke-width="6"/>
+  <!-- D-pad -->
+  <path d="M108 214h24v28h28v24h-28v28h-24v-28H80v-24h28v-28z" fill="#2c3342" stroke="#475166" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Face buttons -->
+  <circle cx="392" cy="218" r="14" stroke="#2fd4a2" stroke-width="5" fill="#1a2029"/>
+  <circle cx="426" cy="256" r="14" stroke="#f0636e" stroke-width="5" fill="#1a2029"/>
+  <circle cx="392" cy="294" r="14" stroke="#5fa8ff" stroke-width="5" fill="#1a2029"/>
+  <circle cx="358" cy="256" r="14" stroke="#d47ee8" stroke-width="5" fill="#1a2029"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "PSP Wireless Pad",
+  "description": "Wireless PSP-style mobile game controller interface for PPSSPP on Windows with multitouch controls, analog stick, haptic feedback, and PWA install support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

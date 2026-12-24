@@ -1,0 +1,81 @@
+appId: com.pspwirelesspad.desktop
+productName: PSP Wireless Pad
+copyright: Copyright © 2026 PSP Wireless Pad Contributors
+asar: true
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - electron/**/*
+  - src/**/*
+  - config/**/*
+  - build/**/*
+  - package.json
+  - "!tests/**"
+  - "!release/**"
+  - "!.env*"
+  - "!scripts/**"
+
+# Native Windows SendInput helper scripts/binaries MUST live outside app.asar
+# so PowerShell / Win32 process spawning works on installed Windows machines.
+asarUnpack:
+  - native/**/*
+  - build/**/*
+
+extraResources:
+  - from: native
+    to: native
+    filter:
+      - "win-sendinput.ps1"
+      - "WinSendInput.cs"
+      - "WinSendInput.exe"
+  - from: config
+    to: config
+    filter:
+      - "key-mappings.json"
+      - "analog-settings.json"
+  - from: build
+    to: build
+    filter:
+      - "icon.ico"
+      - "icon-256.png"
+      - "tray-icon.png"
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  # Code signing is intentionally left unconfigured until a verified OV/EV
+  # certificate is provided via CSC_LINK / CSC_KEY_PASSWORD in CI or locally.
+  # Unsigned installers will show Windows Defender SmartScreen warnings.
+  artifactName: PSP-Wireless-Pad-Setup-${version}.${ext}
+  publisherName: PSP Wireless Pad
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PSP Wireless Pad
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  artifactName: PSP-Wireless-Pad-Setup-${version}.${ext}
+  uninstallDisplayName: PSP Wireless Pad ${version}
+
+portable:
+  artifactName: PSP-Wireless-Pad-Portable-${version}.${ext}
+
+# Update publishing intentionally disabled until a verified signed HTTPS feed is configured.
+publish: null

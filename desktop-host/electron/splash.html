@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSP Wireless Pad</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #0c0e12; color: #e8ecf2;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .frame {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 24%, #182235 0%, #0c0e12 68%);
+      border: 1px solid #263042; border-radius: 14px; padding: 28px;
+      text-align: center; gap: 14px;
+    }
+    .logo {
+      width: 82px; height: 82px; border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    .title { font-size: 21px; font-weight: 700; letter-spacing: 0.2px; margin: 0; }
+    .sub { font-size: 12px; color: #8c96aa; margin: 2px 0 0; }
+    .ver {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px; color: #5fa8ff; margin-top: 2px;
+    }
+    .bar-wrap {
+      width: 220px; height: 4px; background: #1c2330; border-radius: 99px; overflow: hidden; margin-top: 8px;
+    }
+    .bar {
+      width: 45%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #2fd4a2, #5fa8ff);
+      animation: slide 1.15s ease-in-out infinite alternate;
+    }
+    @keyframes slide {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(130%); }
+    }
+    .status { font-size: 12px; color: #9aa6bc; min-height: 18px; }
+    .err { color: #f5a3aa; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <img class="logo" src="../build/icon-256.png" alt="PSP Wireless Pad icon" />
+    <div>
+      <h1 class="title">PSP Wireless Pad</h1>
+      <div class="sub">Windows Desktop Host &amp; Controller Bridge</div>
+      <div class="ver">v1.0.0</div>
+    </div>
+    <div class="bar-wrap"><div class="bar"></div></div>
+    <div class="status" id="splash-status">Starting local wireless host...</div>
+  </div>
+  <script>
+    if (window.pspDesktop && typeof window.pspDesktop.onSplashStatus === 'function') {
+      window.pspDesktop.onSplashStatus((msg, isError) => {
+        const el = document.getElementById('splash-status');
+        if (!el) return;
+        el.textContent = String(msg || '');
+        el.className = isError ? 'status err' : 'status';
+      });
+    }
+  </script>
+</body>
+</html>

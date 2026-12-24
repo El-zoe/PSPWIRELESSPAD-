@@ -1,0 +1,63 @@
+name: Build Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+    paths:
+      - "desktop-host/**"
+      - ".github/workflows/build-windows-installer.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build PSP Wireless Pad (Windows x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install desktop-host dependencies
+        working-directory: desktop-host
+        run: npm install --no-audit --no-fund
+
+      - name: Generate brand icons and verify package structure
+        working-directory: desktop-host
+        run: npm run build:prod
+
+      - name: Run automated tests (Stages 5, 6, 7)
+        working-directory: desktop-host
+        run: npm test
+
+      - name: Build Windows x64 NSIS installer and portable executable
+        working-directory: desktop-host
+        env:
+          # Disable code-signing lookup when no OV/EV certificate secrets are configured
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run build:win
+
+      - name: Upload installer & portable artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: psp-wireless-pad-windows-x64
+          path: |
+            desktop-host/release/PSP-Wireless-Pad-Setup-*.exe
+            desktop-host/release/PSP-Wireless-Pad-Portable-*.exe
+          if-no-files-found: error
+
+      - name: Attach executables to GitHub Release (on version tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            desktop-host/release/PSP-Wireless-Pad-Setup-*.exe
+            desktop-host/release/PSP-Wireless-Pad-Portable-*.exe
