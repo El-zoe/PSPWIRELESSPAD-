@@ -222,7 +222,8 @@ test('Electron security hardening, single-instance lock, updater safety, and ICO
   assert.ok(builderYml.includes('runAfterFinish: true'));
   assert.ok(builderYml.includes('createDesktopShortcut: true'));
   assert.ok(builderYml.includes('createStartMenuShortcut: true'));
-  assert.ok(builderYml.includes('publish: null'));
+  assert.ok(builderYml.includes('publish: []'));
+  assert.ok(!/^\s+publisherName:/m.test(builderYml));
 
   // Valid multi-size Windows icon.ico
   const ico = fs.readFileSync(path.join(DESKTOP_ROOT, 'build/icon.ico'));

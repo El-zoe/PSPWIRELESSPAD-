@@ -121,5 +121,5 @@ In PowerShell or File Explorer properties, compare the SHA-256 hash of `PSP-Wire
 - **Per-user installation** — No administrator privileges needed for everyday use.
 - **Strict firewall scoping** — Only offers an optional **Private**-profile rule for **TCP 8765**; Public networks remain blocked and Windows Firewall stays enabled.
 - **No silent kernel drivers** — ViGEmBus is never downloaded or installed automatically.
-- **No unverified auto-updates** — Auto-update publishing stays disabled (`publish: null`) until a signed HTTPS update feed is configured.
+- **No unverified auto-updates** — Auto-update publishing stays disabled (`publish: []`) until a signed HTTPS update feed is configured.
 - **No telemetry or hidden terminal access** — The Electron window enforces `contextIsolation`, `sandbox`, strict CSP, and a single-instance lock.

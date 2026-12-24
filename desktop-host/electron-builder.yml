@@ -55,8 +55,6 @@ win:
   # Code signing is intentionally left unconfigured until a verified OV/EV
   # certificate is provided via CSC_LINK / CSC_KEY_PASSWORD in CI or locally.
   # Unsigned installers will show Windows Defender SmartScreen warnings.
-  artifactName: PSP-Wireless-Pad-Setup-${version}.${ext}
-  publisherName: PSP Wireless Pad
 
 nsis:
   oneClick: false
@@ -78,4 +76,4 @@ portable:
   artifactName: PSP-Wireless-Pad-Portable-${version}.${ext}
 
 # Update publishing intentionally disabled until a verified signed HTTPS feed is configured.
-publish: null
+publish: []

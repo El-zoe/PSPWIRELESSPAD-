@@ -70,7 +70,8 @@ assert(builderYml.includes('PSP-Wireless-Pad-Setup-${version}.${ext}'), 'Install
 assert(builderYml.includes('deleteAppDataOnUninstall: false'), 'User data must persist across uninstall/upgrade');
 assert(builderYml.includes('createDesktopShortcut: true'), 'Desktop shortcut required');
 assert(builderYml.includes('createStartMenuShortcut: true'), 'Start menu shortcut required');
-assert(builderYml.includes('publish: null'), 'Unverified auto-update publishing must stay disabled');
+assert(builderYml.includes('publish: []'), 'Unverified auto-update publishing must stay disabled');
+assert(!/^\s+publisherName:/m.test(builderYml), 'Deprecated win.publisherName breaks electron-builder v26 schema');
 assert(builderYml.includes('include: installer/installer.nsh'), 'NSIS config must include installer/installer.nsh');
 
 // Verify custom NSIS script safety invariants

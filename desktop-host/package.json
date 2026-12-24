@@ -5,6 +5,7 @@
   "type": "module",
   "main": "electron/main.cjs",
   "description": "PSP Wireless Pad Windows Desktop Application, WebSocket host, native SendInput bridge, PPSSPP Setup Wizard, optional Virtual Gamepad XInput backend, and NSIS installer.",
+  "author": "PSP Wireless Pad Contributors",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -14,9 +15,9 @@
     "desktop:dev": "electron .",
     "desktop:icons": "node scripts/generate-icons.mjs",
     "build:prod": "node scripts/generate-icons.mjs && node scripts/verify-package.mjs",
-    "build:win:portable": "electron-builder --win portable --x64",
-    "build:win:installer": "electron-builder --win nsis --x64",
-    "build:win": "npm run build:prod && electron-builder --win nsis portable --x64",
+    "build:win:portable": "electron-builder --win portable --x64 --publish never",
+    "build:win:installer": "electron-builder --win nsis --x64 --publish never",
+    "build:win": "npm run build:prod && electron-builder --win nsis portable --x64 --publish never",
     "verify:package": "node scripts/verify-package.mjs",
     "pack:zip": "node scripts/pack-desktop-zip.mjs",
     "test": "node --test tests/stage5.test.js tests/stage6.test.js tests/stage7.test.js",
