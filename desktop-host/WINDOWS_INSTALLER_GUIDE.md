@@ -64,7 +64,7 @@ If you sync this project to a GitHub repository, `.github/workflows/build-window
 2. Click the **Actions** tab.
 3. Select **Build Windows Installer** on the left.
 4. Click **Run workflow** → **Run workflow**.
-5. Wait a few minutes for the green check mark, then open the run and download the **`PSP-Wireless-Pad-Windows-x64`** artifact.
+5. Wait a few minutes for the green check mark, then open the run and download the **`psp-wireless-pad-windows-x64`** artifact.
 6. Extract the downloaded `.zip` and double-click **`PSP-Wireless-Pad-Setup-1.0.0.exe`**.
 
 *(Tagging a commit as `v1.0.0` also attaches the `.exe` installer and portable build to a GitHub Release automatically.)*
