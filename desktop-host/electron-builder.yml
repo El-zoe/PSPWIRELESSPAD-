@@ -67,7 +67,7 @@ nsis:
   shortcutName: PSP Wireless Pad
   runAfterFinish: true
   deleteAppDataOnUninstall: false
-  include: build/installer.nsh
+  include: installer/installer.nsh
   installerIcon: build/icon.ico
   uninstallerIcon: build/icon.ico
   installerHeaderIcon: build/icon.ico

@@ -268,13 +268,13 @@ test('dashboard HTML renders Stage 7 branding v1.0.0, 8-step wizard, firewall, a
 
 test('automated NSIS installer script, zero-terminal packager, and guide enforce safety defaults', () => {
   const builderYml = fs.readFileSync(path.join(DESKTOP_ROOT, 'electron-builder.yml'), 'utf8');
-  const nshSrc = fs.readFileSync(path.join(DESKTOP_ROOT, 'build/installer.nsh'), 'utf8');
+  const nshSrc = fs.readFileSync(path.join(DESKTOP_ROOT, 'installer/installer.nsh'), 'utf8');
   const ps1Src = fs.readFileSync(path.join(DESKTOP_ROOT, 'scripts/build-installer.ps1'), 'utf8');
   const batSrc = fs.readFileSync(path.join(DESKTOP_ROOT, 'build-windows.bat'), 'utf8');
   const guideSrc = fs.readFileSync(path.join(DESKTOP_ROOT, 'WINDOWS_INSTALLER_GUIDE.md'), 'utf8');
 
   // electron-builder.yml hooks custom NSIS script
-  assert.ok(builderYml.includes('include: build/installer.nsh'));
+  assert.ok(builderYml.includes('include: installer/installer.nsh'));
 
   // NSIS custom hooks safety invariants
   assert.ok(nshSrc.includes('!macro customInit'));

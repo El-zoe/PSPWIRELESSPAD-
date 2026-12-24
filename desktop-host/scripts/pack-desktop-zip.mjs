@@ -14,7 +14,7 @@ const OUT_ZIP = path.resolve(
   'psp-wireless-pad-desktop-host-1.0.0.zip'
 );
 
-const INCLUDE_DIRS = ['electron', 'src', 'native', 'config', 'build', 'scripts', 'tests'];
+const INCLUDE_DIRS = ['electron', 'src', 'native', 'config', 'build', 'installer', 'scripts', 'tests'];
 const INCLUDE_FILES = [
   'package.json',
   'electron-builder.yml',

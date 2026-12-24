@@ -32,7 +32,7 @@ const requiredFiles = [
   'build/icon-256.png',
   'build/tray-icon.png',
   'build/icon.svg',
-  'build/installer.nsh',
+  'installer/installer.nsh',
   'scripts/build-installer.ps1',
   'build-windows.bat',
   'WINDOWS_INSTALLER_GUIDE.md',
@@ -71,10 +71,10 @@ assert(builderYml.includes('deleteAppDataOnUninstall: false'), 'User data must p
 assert(builderYml.includes('createDesktopShortcut: true'), 'Desktop shortcut required');
 assert(builderYml.includes('createStartMenuShortcut: true'), 'Start menu shortcut required');
 assert(builderYml.includes('publish: null'), 'Unverified auto-update publishing must stay disabled');
-assert(builderYml.includes('include: build/installer.nsh'), 'NSIS config must include build/installer.nsh');
+assert(builderYml.includes('include: installer/installer.nsh'), 'NSIS config must include installer/installer.nsh');
 
 // Verify custom NSIS script safety invariants
-const nshSrc = fs.readFileSync(path.join(ROOT, 'build/installer.nsh'), 'utf8');
+const nshSrc = fs.readFileSync(path.join(ROOT, 'installer/installer.nsh'), 'utf8');
 assert(nshSrc.includes('profile=private'), 'NSIS firewall rule must be scoped strictly to profile=private');
 assert(!/profile=(public|any)\b/i.test(nshSrc), 'NSIS firewall rule must never allow public/any profiles');
 assert(!/ViGEmBus/i.test(nshSrc.replace(/;.*$/gm, '')), 'NSIS script must never install ViGEmBus driver');
