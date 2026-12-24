@@ -379,43 +379,59 @@ export function LandingPage({
                 </h2>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#9aa5b8]">
-                Download the complete Windows desktop host package (including
-                the Electron app, icons, native SendInput helpers, and NSIS
-                installer config) to run it or build{' '}
+                Download{' '}
                 <code className="font-mono text-xs text-[#c7d6ed]">
                   PSP-Wireless-Pad-Setup-1.0.0.exe
-                </code>
-                . Installed <code className="font-mono text-xs text-[#c7d6ed]">.exe</code>{' '}
-                builds bundle Node.js so end users need no terminal setup.
+                </code>{' '}
+                and double-click to install on Windows 10/11 — Node.js is
+                bundled inside, so no terminal setup is required. A standalone
+                portable <code className="font-mono text-xs text-[#c7d6ed]">.exe</code>{' '}
+                and the full host source <code className="font-mono text-xs text-[#c7d6ed]">.zip</code>{' '}
+                are also available below.
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
-                  href="https://github.com/El-zoe/PSPWIRELESSPAD-/actions/runs/51585735461"
+                  href="https://github.com/El-zoe/PSPWIRELESSPAD-/releases/download/v1.0.0/PSP-Wireless-Pad-Setup-1.0.0.exe"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#2e6fd6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3b7be0] active:scale-[0.98] transition whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5fa8ff]"
                 >
                   <Download className="h-4 w-4 shrink-0" />
-                  <span>Get Windows Installer (.exe)</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                  <span>Download Installer (.exe · 87.4 MB)</span>
+                </a>
+                <a
+                  href="https://github.com/El-zoe/PSPWIRELESSPAD-/releases/download/v1.0.0/PSP-Wireless-Pad-Portable-1.0.0.exe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#2a3242] bg-[#171c25] px-4 py-2.5 text-sm font-medium text-[#dce5f5] hover:border-[#3c485e] hover:bg-[#202633] hover:text-white transition whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span>Portable (.exe · 80.2 MB)</span>
+                </a>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#7f8a9f]">
+                <a
+                  href="https://github.com/El-zoe/PSPWIRELESSPAD-/releases/tag/v1.0.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#7ab4ff] hover:text-[#a1cbff] hover:underline underline-offset-4 transition"
+                >
+                  <span>View v1.0.0 Release on GitHub</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
                 </a>
                 <a
                   href="/downloads/psp-wireless-pad-desktop-host-1.0.0.zip"
                   download="psp-wireless-pad-desktop-host-1.0.0.zip"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#2a3242] bg-[#171c25] px-4 py-2.5 text-sm font-medium text-[#dce5f5] hover:border-[#3c485e] hover:bg-[#202633] hover:text-white transition whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 text-[#9fb2cf] hover:text-white hover:underline underline-offset-4 transition"
                 >
-                  <Download className="h-4 w-4 shrink-0" />
-                  <span>Host Source (.zip · 155 KB)</span>
+                  <span>Download Host Source (.zip · 155 KB)</span>
                 </a>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#7f8a9f]">
-                On the GitHub build page, scroll to <strong className="text-[#c5d0e3]">Artifacts</strong> and download{' '}
-                <code className="font-mono text-[#c7d6ed]">psp-wireless-pad-windows-x64</code> (GitHub sign-in required),
-                then extract and run <code className="font-mono text-[#c7d6ed]">PSP-Wireless-Pad-Setup-1.0.0.exe</code>.
-                For offline building without GitHub, use the <strong className="text-[#c5d0e3]">Host Source .zip</strong>{' '}
-                (includes <code className="font-mono text-[#c7d6ed]">build-windows.bat</code> &amp;{' '}
-                <code className="font-mono text-[#c7d6ed]">WINDOWS_INSTALLER_GUIDE.md</code>).
+              <p className="mt-2 text-xs leading-relaxed text-[#7f8a9f]">
+                If Windows Defender SmartScreen shows a warning for the unsigned community build, click{' '}
+                <strong className="text-[#c5d0e3]">More info</strong> →{' '}
+                <strong className="text-[#c5d0e3]">Run anyway</strong>.
               </p>
 
               <div className="mt-6 space-y-5">
