@@ -391,17 +391,32 @@ export function LandingPage({
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
-                  href="/downloads/psp-wireless-pad-desktop-host-1.0.0.zip"
-                  download="psp-wireless-pad-desktop-host-1.0.0.zip"
+                  href="https://github.com/El-zoe/PSPWIRELESSPAD-/actions/runs/51585735461"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#2e6fd6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#3b7be0] active:scale-[0.98] transition whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5fa8ff]"
                 >
                   <Download className="h-4 w-4 shrink-0" />
-                  <span>Download Windows Host (.zip · 155 KB)</span>
+                  <span>Get Windows Installer (.exe)</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
                 </a>
-                <span className="text-xs text-[#7f8a9f]">
-                  Includes build-windows.bat &amp; WINDOWS_INSTALLER_GUIDE.md
-                </span>
+                <a
+                  href="/downloads/psp-wireless-pad-desktop-host-1.0.0.zip"
+                  download="psp-wireless-pad-desktop-host-1.0.0.zip"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#2a3242] bg-[#171c25] px-4 py-2.5 text-sm font-medium text-[#dce5f5] hover:border-[#3c485e] hover:bg-[#202633] hover:text-white transition whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  <span>Host Source (.zip · 155 KB)</span>
+                </a>
               </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-[#7f8a9f]">
+                On the GitHub build page, scroll to <strong className="text-[#c5d0e3]">Artifacts</strong> and download{' '}
+                <code className="font-mono text-[#c7d6ed]">psp-wireless-pad-windows-x64</code> (GitHub sign-in required),
+                then extract and run <code className="font-mono text-[#c7d6ed]">PSP-Wireless-Pad-Setup-1.0.0.exe</code>.
+                For offline building without GitHub, use the <strong className="text-[#c5d0e3]">Host Source .zip</strong>{' '}
+                (includes <code className="font-mono text-[#c7d6ed]">build-windows.bat</code> &amp;{' '}
+                <code className="font-mono text-[#c7d6ed]">WINDOWS_INSTALLER_GUIDE.md</code>).
+              </p>
 
               <div className="mt-6 space-y-5">
                 <CopyCommandBlock
@@ -410,9 +425,9 @@ export function LandingPage({
                   note="Or extract the zip and double-click build-windows.bat. Outputs PSP-Wireless-Pad-Setup-1.0.0.exe and PSP-Wireless-Pad-Portable-1.0.0.exe to desktop-host\release\. (For zero-packaging play, double-click start-windows.bat.)"
                 />
                 <CopyCommandBlock
-                  label="Option B: Cloud-build the .exe with GitHub Actions"
+                  label="Option B: Publish a public one-click GitHub Release"
                   command="git tag v1.0.0 && git push origin v1.0.0"
-                  note="Sync this project to GitHub first. The included .github/workflows/build-windows-installer.yml workflow compiles the real Windows x64 installer automatically and attaches both .exe files to your release (or trigger it manually from the Actions tab)."
+                  note="The El-zoe/PSPWIRELESSPAD- workflow already builds automatically on every push to main. Pushing a v1.0.0 tag (or creating a v1.0.0 Release on GitHub) attaches both .exe files publicly so anyone can download without signing in."
                 />
                 <CopyCommandBlock
                   label="Private Windows Firewall rule (one-time if phone cannot reach PC)"
